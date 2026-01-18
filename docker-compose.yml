@@ -1,0 +1,13 @@
+version: "3.8"
+
+services:
+  pki-2fa:
+    build: .
+    ports:
+      - "8081:8080"
+    volumes:
+      - seed_data:/data
+      - ./cron:/cron
+
+volumes:
+  seed_data:
