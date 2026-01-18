@@ -1,1 +1,1 @@
-* * * * * cd /app && /usr/local/bin/python cron_job.py >> /var/log/cron.log 2>&1
+* * * * * cd /app && PYTHONPATH=. /usr/local/bin/python cron_job.py >> /cron/cron.log 2>&1

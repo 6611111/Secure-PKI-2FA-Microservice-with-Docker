@@ -11,6 +11,8 @@ def load_public_key(path):
         return serialization.load_pem_public_key(f.read())
 
 def decrypt_seed(encrypted_seed_b64, private_key):
+    # Ensure no whitespace or line breaks
+    encrypted_seed_b64 = encrypted_seed_b64.strip().replace("\n", "").replace("\r", "")
     encrypted_seed = base64.b64decode(encrypted_seed_b64)
     decrypted = private_key.decrypt(
         encrypted_seed,
@@ -20,7 +22,7 @@ def decrypt_seed(encrypted_seed_b64, private_key):
             label=None
         )
     )
-    return decrypted.decode()
+    return decrypted.decode().strip()
 
 def encrypt_signature(data, public_key):
     encrypted = public_key.encrypt(

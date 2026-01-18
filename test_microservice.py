@@ -6,7 +6,7 @@ from cryptography.hazmat.primitives import serialization, hashes
 from cryptography.hazmat.primitives.asymmetric import padding
 import pyotp
 
-BASE_URL = "http://localhost:8081"
+BASE_URL = "http://localhost:8080"
 PUBLIC_KEY_PATH = "keys/student_public.pem"
 
 def encrypt_seed(seed, public_key_path):
